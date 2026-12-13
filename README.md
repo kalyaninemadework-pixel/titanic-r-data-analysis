@@ -1,61 +1,33 @@
-# Titanic Dataset — Complete R Data Analysis (4 Weeks)
+# Titanic Dataset — R Data Analysis & Predictive Modeling
 
-End-to-end Data Analyst Internship project: cleaning, visualization,
-statistical modeling and comprehensive reporting on the Titanic dataset using R.
+An end-to-end R data analysis and classification project covering exploratory visualization, statistical hypothesis testing, and survival modeling on the Titanic dataset (completed as part of a Data Analyst internship with Unified Mentor Pvt. Ltd.).
 
-![R](https://img.shields.io/badge/R-276DC3?style=flat&logo=r&logoColor=white)
-![ggplot2](https://img.shields.io/badge/ggplot2-E04D27?style=flat)
-![Status](https://img.shields.io/badge/Status-Completed-2ECC71?style=flat)
+## Project Breakdown
 
----
+### 1. Preprocessing & Feature Engineering
+- Median `Age` imputation grouped by `Pclass` and `Sex`.
+- Converted `Cabin` into a binary `Cabin_Known` indicator.
+- Capped `Fare` outliers at the 99th percentile and normalized numerical features.
+- Encoded categorical predictors (`Sex`, `Pclass`, `Embarked`) and engineered `FamilySize`.
 
-## Week 1: Data Cleaning & Preprocessing
-- Age: Median imputation grouped by Pclass + Sex
-- Cabin: Converted to Cabin_Known binary flag
-- Outlier capping (Fare at 99th percentile)
-- Min-max normalization on Age & Fare
-- Categorical encoding (Sex, Pclass, Embarked)
-- **Output:** 18 columns, 0 missing values
+### 2. Exploratory Visualization (`week2_visualization.R`)
+- Built 8 `ggplot2` diagnostics comparing survival across `Sex`, `Pclass`, `Age`, and `Fare`, including density plots, boxplots, heatmaps, and correlation checks.
+- Observed survival split: `74%` for female passengers vs. `19%` for male passengers (`97%` in 1st-class females vs. `14%` in 3rd-class males).
 
-**File:** `week1_cleaning_analysis.R`
+### 3. Statistical Testing & Modeling (`week3_statistical_modeling.R`)
+- Ran Chi-Square and t-tests to validate feature relationships with survival.
+- Trained and compared Logistic Regression (`81.46%` accuracy, `AUC = 0.8721`) against a Decision Tree baseline (`79.21%` accuracy).
+- Ranked top predictors: `Sex > Pclass > Cabin_Known > FamilySize`.
 
----
+## Key Summary
 
-## Week 2: Data Visualization (ggplot2)
-8 visualizations created: survival by sex/class/age/fare,
-density plots, boxplots, heatmaps, correlation matrix.
+| Factor | Correlation | Observed Pattern |
+| :--- | :--- | :--- |
+| Sex (Female) | r = -0.54 | 74.2% survival |
+| Passenger Class | r = -0.34 | 1st class: 63%, 3rd class: 24% |
+| Fare | r = +0.26 | Survivors paid 2.2x higher median fare |
+| Age | r = -0.08 | Children (0–12): 59% survival |
 
-**Key insight:** Females had 74% survival vs 19% for males.
-1st-class females: 97% survival | 3rd-class males: 14%
+## Author
 
-**File:** `week2_visualization.R`
-
----
-
-## Week 3: Statistical Analysis & Predictive Modeling
-- 4 Hypothesis Tests (Chi-Square + t-Tests) — all significant
-- Logistic Regression: **81.46% accuracy, AUC = 0.8721**
-- Decision Tree comparison (79.21% accuracy)
-- Feature importance: Sex > Pclass > Cabin_Known > FamilySize
-
-**File:** `week3_statistical_modeling.R`
-
----
-
-## Week 4: Comprehensive Final Report
-Integrated 21-page final report covering all weeks, key findings,
-lessons learned, challenges, and future recommendations.
-
----
-
-## Key Findings
-| Factor | Correlation | Survival Rate |
-|--------|-------------|---------------|
-| Sex (Female) | r = -0.54 | 74.2% |
-| Passenger Class | r = -0.34 | 1st: 63%, 3rd: 24% |
-| Fare | r = +0.26 | Survivors paid 2.2x more |
-| Age | r = -0.08 | Children (0-12): 59% |
-
----
-
-**Intern:** Kalyani Nemade | **Organization:** Unified Mentor Pvt. Ltd.
+Kalyani Gajanan Nemade | Unified Mentor Pvt. Ltd.
